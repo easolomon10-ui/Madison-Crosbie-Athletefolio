@@ -78,11 +78,32 @@ document.addEventListener('DOMContentLoaded', () => {
     revealObs.observe(el);
   });
 
-  // Pull quote
-  document.querySelectorAll('.pull-quote').forEach(el => {
+  // Pull quote carousel
+  document.querySelectorAll('.quote-carousel').forEach(el => {
     el.classList.add('reveal');
     revealObs.observe(el);
   });
+
+  const quoteSlides = document.querySelectorAll('.pull-quote');
+  const quoteDots = document.querySelectorAll('.quote-dot');
+  if (quoteSlides.length > 1) {
+    let qIndex = 0;
+    const showQuote = (i) => {
+      quoteSlides.forEach(q => q.classList.remove('active'));
+      quoteDots.forEach(d => d.classList.remove('active'));
+      quoteSlides[i].classList.add('active');
+      quoteDots[i]?.classList.add('active');
+      qIndex = i;
+    };
+    let qTimer = setInterval(() => showQuote((qIndex + 1) % quoteSlides.length), 6500);
+    quoteDots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        clearInterval(qTimer);
+        showQuote(i);
+        qTimer = setInterval(() => showQuote((qIndex + 1) % quoteSlides.length), 6500);
+      });
+    });
+  }
 
   /* ---- STAT COUNTER  (handles int, float, %) ---- */
   function animateValue(el, rawStr, duration) {
